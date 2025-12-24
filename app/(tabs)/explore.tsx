@@ -1,112 +1,181 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import { StyleSheet, Text, View, ScrollView } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 
-import { Collapsible } from '@/components/ui/collapsible';
-import { ExternalLink } from '@/components/external-link';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { IconSymbol } from '@/components/ui/icon-symbol';
-import { Fonts } from '@/constants/theme';
-
-export default function TabTwoScreen() {
+export default function ExploreScreen() {
   return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#D0D0D0', dark: '#353636' }}
-      headerImage={
-        <IconSymbol
-          size={310}
-          color="#808080"
-          name="chevron.left.forwardslash.chevron.right"
-          style={styles.headerImage}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText
-          type="title"
-          style={{
-            fontFamily: Fonts.rounded,
-          }}>
-          Explore
-        </ThemedText>
-      </ThemedView>
-      <ThemedText>This app includes example code to help you get started.</ThemedText>
-      <Collapsible title="File-based routing">
-        <ThemedText>
-          This app has two screens:{' '}
-          <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> and{' '}
-          <ThemedText type="defaultSemiBold">app/(tabs)/explore.tsx</ThemedText>
-        </ThemedText>
-        <ThemedText>
-          The layout file in <ThemedText type="defaultSemiBold">app/(tabs)/_layout.tsx</ThemedText>{' '}
-          sets up the tab navigator.
-        </ThemedText>
-        <ExternalLink href="https://docs.expo.dev/router/introduction">
-          <ThemedText type="link">Learn more</ThemedText>
-        </ExternalLink>
-      </Collapsible>
-      <Collapsible title="Android, iOS, and web support">
-        <ThemedText>
-          You can open this project on Android, iOS, and the web. To open the web version, press{' '}
-          <ThemedText type="defaultSemiBold">w</ThemedText> in the terminal running this project.
-        </ThemedText>
-      </Collapsible>
-      <Collapsible title="Images">
-        <ThemedText>
-          For static images, you can use the <ThemedText type="defaultSemiBold">@2x</ThemedText> and{' '}
-          <ThemedText type="defaultSemiBold">@3x</ThemedText> suffixes to provide files for
-          different screen densities
-        </ThemedText>
-        <Image
-          source={require('@/assets/images/react-logo.png')}
-          style={{ width: 100, height: 100, alignSelf: 'center' }}
-        />
-        <ExternalLink href="https://reactnative.dev/docs/images">
-          <ThemedText type="link">Learn more</ThemedText>
-        </ExternalLink>
-      </Collapsible>
-      <Collapsible title="Light and dark mode components">
-        <ThemedText>
-          This template has light and dark mode support. The{' '}
-          <ThemedText type="defaultSemiBold">useColorScheme()</ThemedText> hook lets you inspect
-          what the user&apos;s current color scheme is, and so you can adjust UI colors accordingly.
-        </ThemedText>
-        <ExternalLink href="https://docs.expo.dev/develop/user-interface/color-themes/">
-          <ThemedText type="link">Learn more</ThemedText>
-        </ExternalLink>
-      </Collapsible>
-      <Collapsible title="Animations">
-        <ThemedText>
-          This template includes an example of an animated component. The{' '}
-          <ThemedText type="defaultSemiBold">components/HelloWave.tsx</ThemedText> component uses
-          the powerful{' '}
-          <ThemedText type="defaultSemiBold" style={{ fontFamily: Fonts.mono }}>
-            react-native-reanimated
-          </ThemedText>{' '}
-          library to create a waving hand animation.
-        </ThemedText>
-        {Platform.select({
-          ios: (
-            <ThemedText>
-              The <ThemedText type="defaultSemiBold">components/ParallaxScrollView.tsx</ThemedText>{' '}
-              component provides a parallax effect for the header image.
-            </ThemedText>
-          ),
-        })}
-      </Collapsible>
-    </ParallaxScrollView>
+    <ScrollView style={styles.container} showsVerticalScrollIndicator={false}>
+      <View style={styles.header}>
+        <Ionicons name="compass" size={64} color="#007AFF" />
+        <Text style={styles.title}>Explorer les fonctionnalités</Text>
+        <Text style={styles.subtitle}>
+          Découvrez toutes les capacités de cette application
+        </Text>
+      </View>
+
+      <View style={styles.featuresContainer}>
+        <View style={styles.featureCard}>
+          <View style={[styles.featureIcon, { backgroundColor: '#34C75920' }]}>
+            <Ionicons name="people" size={32} color="#34C759" />
+          </View>
+          <Text style={styles.featureTitle}>Gestion des contacts</Text>
+          <Text style={styles.featureDescription}>
+            Consultez votre liste de contacts utilisateurs récupérés depuis une API externe
+          </Text>
+        </View>
+
+        <View style={styles.featureCard}>
+          <View style={[styles.featureIcon, { backgroundColor: '#FF950020' }]}>
+            <Ionicons name="star" size={32} color="#FF9500" />
+          </View>
+          <Text style={styles.featureTitle}>Favoris persistants</Text>
+          <Text style={styles.featureDescription}>
+            Marquez vos contacts préférés, ils seront sauvegardés localement sur votre appareil
+          </Text>
+        </View>
+
+        <View style={styles.featureCard}>
+          <View style={[styles.featureIcon, { backgroundColor: '#5856D620' }]}>
+            <Ionicons name="add-circle" size={32} color="#5856D6" />
+          </View>
+          <Text style={styles.featureTitle}>Ajout dynamique</Text>
+          <Text style={styles.featureDescription}>
+            Ajoutez de nouveaux utilisateurs qui s'intègrent immédiatement à votre liste
+          </Text>
+        </View>
+
+        <View style={styles.featureCard}>
+          <View style={[styles.featureIcon, { backgroundColor: '#FF3B3020' }]}>
+            <Ionicons name="filter" size={32} color="#FF3B30" />
+          </View>
+          <Text style={styles.featureTitle}>Filtrage intelligent</Text>
+          <Text style={styles.featureDescription}>
+            Filtrez votre liste pour afficher uniquement vos contacts favoris en un clic
+          </Text>
+        </View>
+      </View>
+
+      <View style={styles.aboutContainer}>
+        <Text style={styles.aboutTitle}>Technologies utilisées</Text>
+        <View style={styles.techList}>
+          <View style={styles.techItem}>
+            <Ionicons name="logo-react" size={24} color="#61DAFB" />
+            <Text style={styles.techText}>React Native & Expo</Text>
+          </View>
+          <View style={styles.techItem}>
+            <Ionicons name="swap-horizontal" size={24} color="#007AFF" />
+            <Text style={styles.techText}>Expo Router</Text>
+          </View>
+          <View style={styles.techItem}>
+            <Ionicons name="cloud-download" size={24} color="#34C759" />
+            <Text style={styles.techText}>Axios pour les APIs</Text>
+          </View>
+          <View style={styles.techItem}>
+            <Ionicons name="save" size={24} color="#FF9500" />
+            <Text style={styles.techText}>AsyncStorage</Text>
+          </View>
+        </View>
+      </View>
+
+      <View style={styles.footer}>
+        <Text style={styles.footerText}>
+          Application développée avec ❤️ pour démontrer les capacités de React Native
+        </Text>
+      </View>
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  headerImage: {
-    color: '#808080',
-    bottom: -90,
-    left: -35,
-    position: 'absolute',
+  container: {
+    flex: 1,
+    backgroundColor: '#F2F2F7',
   },
-  titleContainer: {
+  header: {
+    alignItems: 'center',
+    paddingVertical: 40,
+    paddingHorizontal: 20,
+  },
+  title: {
+    fontSize: 28,
+    fontWeight: '700',
+    color: '#1D1D1F',
+    marginTop: 16,
+    marginBottom: 8,
+    textAlign: 'center',
+  },
+  subtitle: {
+    fontSize: 16,
+    color: '#8E8E93',
+    textAlign: 'center',
+    lineHeight: 24,
+  },
+  featuresContainer: {
+    paddingHorizontal: 20,
+    gap: 16,
+  },
+  featureCard: {
+    backgroundColor: '#FFFFFF',
+    borderRadius: 16,
+    padding: 20,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 8,
+    elevation: 4,
+  },
+  featureIcon: {
+    width: 64,
+    height: 64,
+    borderRadius: 16,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: 16,
+  },
+  featureTitle: {
+    fontSize: 20,
+    fontWeight: '600',
+    color: '#1D1D1F',
+    marginBottom: 8,
+  },
+  featureDescription: {
+    fontSize: 16,
+    color: '#8E8E93',
+    lineHeight: 24,
+  },
+  aboutContainer: {
+    backgroundColor: '#FFFFFF',
+    margin: 20,
+    padding: 24,
+    borderRadius: 16,
+    marginTop: 20,
+  },
+  aboutTitle: {
+    fontSize: 22,
+    fontWeight: '700',
+    color: '#1D1D1F',
+    marginBottom: 16,
+  },
+  techList: {
+    gap: 12,
+  },
+  techItem: {
     flexDirection: 'row',
-    gap: 8,
+    alignItems: 'center',
+    paddingVertical: 10,
+  },
+  techText: {
+    fontSize: 16,
+    color: '#1D1D1F',
+    marginLeft: 12,
+  },
+  footer: {
+    padding: 30,
+    alignItems: 'center',
+  },
+  footerText: {
+    fontSize: 14,
+    color: '#8E8E93',
+    textAlign: 'center',
+    lineHeight: 20,
   },
 });
